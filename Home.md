@@ -1,7 +1,10 @@
-
-
 ZFS High-Availability NAS
 =========================
+
+
+***
+Credits to ewwhite, who's the original author of the wiki article. I just updated the whole thing and made it suitable for RHEL 8.5/AlmaLinux/Rocky Linux. All the hard work and excellent research has been done by ewwhite. 
+***
 
 The [ZFS filesystem](https://en.wikipedia.org/wiki/ZFS) has been a game-changer in the way we approach local application data storage, shared storage solutions, replication and general data backup. 
 
