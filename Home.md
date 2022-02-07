@@ -1,9 +1,8 @@
 ZFS High-Availability NAS
 =========================
 
-
 ***
-Credits to ewwhite, who's the original author of the wiki article. I just updated the whole thing and made it suitable for RHEL 8.5/AlmaLinux/Rocky Linux. All the hard work and excellent research has been done by ewwhite. 
+Credits to [ewwhite](https://github.com/ewwhite/zfs-ha), who's the original author of the wiki article. I just updated the whole thing with a few additions here and there, a few deletions to make it more 2022-like and made it suitable for RHEL 8.5 / Alma Linux / Rocky Linux. All the hard work and excellent research has been done by [ewwhite](https://github.com/ewwhite/zfs-ha). 
 ***
 
 The [ZFS filesystem](https://en.wikipedia.org/wiki/ZFS) has been a game-changer in the way we approach local application data storage, shared storage solutions, replication and general data backup. 
@@ -26,9 +25,9 @@ ZFS Downsides:
 - There's a lot of contradictory ZFS information online due to the filesystem's appeal to *"home lab"* users.
 - **Options for high availability are costly, tightly associated with commercial storage solutions and may not work well.**
 
-Expanding on the final point, the traditional method of achieving high availability on a ZFS storage array means paying for licensing of a commercial product suite. The most common options in the marketplace are [NexentaStor](https://nexenta.com/products/nexentastor), [QuantaStor](http://www.osnexus.com/storage-appliance-os/), [RSF-1](http://www.high-availability.com/zfs-ha-plugin/) and [Zetavault](http://www.zeta.systems/zetavault/high-availability/).
+Expanding on the final point, the traditional method of achieving high availability on a ZFS storage array means paying for licensing of a commercial product suite. The most common options in the marketplace are [NexentaStor](https://nexenta.com/products/nexentastor), [QuantaStor](https://www.osnexus.com/products/software-defined-storage), [RSF-1](http://www.high-availability.com) and <s>Zetavault</s>.
 
-These products are proven to work and have existing user bases, but some have [particularly unattractive licensing schemes](https://static1.squarespace.com/static/545a62d4e4b02643996231f0/t/54b803dae4b06fad9b8d8b85/1421345754630/osn_quantastor_2015_price_guide.pdf). Notably, NexentaStor and QuantaStor have capacity-based licensing models that don't work well for my use case. The high-availability licensing add-ons to both solutions are expensive, yet still place the onus of the hardware build, validation, deployment and ongoing support on the customer. Zetavault has made positive strides in providing an [interesting shared-nothing architecture](http://www.zeta.systems/blog/2016/10/11/High-Availability-Storage-On-Dell-PowerEdge-&-HP-ProLiant/) that may work for some situations.
+These products are proven to work and have existing user bases, but some have <s>[particularly unattractive licensing schemes](https://static1.squarespace.com/static/545a62d4e4b02643996231f0/t/54b803dae4b06fad9b8d8b85/1421345754630/osn_quantastor_2015_price_guide.pdf)</s>. Notably, NexentaStor and QuantaStor have capacity-based licensing models that don't work well for my use case. The high-availability licensing add-ons to both solutions are expensive, yet still place the onus of the hardware build, validation, deployment and ongoing support on the customer. Zetavault has made positive strides in providing an <s>[interesting shared-nothing architecture](http://www.zeta.systems/blog/2016/10/11/High-Availability-Storage-On-Dell-PowerEdge-&-HP-ProLiant/)</s> that may work for some situations.
 
 As a consultant, I work with small businesses who have simple VMware estates (2-6 hosts), but need robust storage to back the solution. They typically have less than 6 Terabytes of usable storage requirements, but the cost of lower tier SAN storage is way out of line with their technology budgets.
 
