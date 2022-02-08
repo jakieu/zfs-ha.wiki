@@ -37,18 +37,18 @@ Objectives
 ---------
 Build a highly-available dual-controller storage array using open-source technologies.  
 This solution should be capable of presenting shared storage to any NFS client.  
-This should be the ZFS equivalent of an dual-controller array like the [HP StorageWorks MSA2040](http://www8.hp.com/us/en/products/disk-storage/product-detail.html?oid=5386548#!tab=features).
+This should be the ZFS equivalent of an dual-controller array like the [HP StorageWorks MSA2040](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-c03819822).
 
 ____
 
 The key to this high-availability storage design is a shared SAS-attached storage enclosure,  or JBOD.
 Examples of this include:
 
-- HP StorageWorks [D2600](https://www.hpe.com/h20195/v2/GetPDF.aspx/c04111697.pdf)/[D2700](https://www.hpe.com/h20195/v2/GetPDF.aspx/c04111697.pdf)/[D3600](http://www8.hp.com/h20195/v2/GetPDF.aspx/c04227611.pdf)/[D3700](http://www8.hp.com/h20195/v2/GetPDF.aspx/c04227611.pdf) 2U enclosures.
-- HP StorageWorks [MDS600](http://www.bargainhardware.co.uk/content/HP%20Storage%20Works%20MSD600.pdf) and [D6000-series](http://www8.hp.com/h20195/v2/GetDocument.aspx?docname=c04111505&search=mds600) high-density enclosures
-- Sun Microsystems/Oracle [J4410](https://docs.oracle.com/cd/E26765_01/html/E26399/maintenance__hardware__overview__shelf__sas2.html#scrolltoc) JBOD.
-- Dell PowerVault [MD1200](http://www.dell.com/downloads/global/products/pvaul/en/storage-powervault-md1200-specsheet.pdf).
-- DataON [DNS-1660](http://www.dataonstorage.com/dns-jbod-enclosure/dns-1660-4u-60-bay-6g-35inch-sassata-jbod.html).
+- HP StorageWorks [D3600](https://www.hpe.com/psnow/doc/c04227611?jumpid=in_lit-psnow-red&ver=20)/[D3700](https://www.hpe.com/psnow/doc/c04227611?jumpid=in_lit-psnow-red&ver=20)/[D3610](https://www.hpe.com/psnow/doc/c04227611.pdf)/[D3710](https://www.hpe.com/psnow/doc/c04227611.pdf) 2U enclosures.
+- <s>HP StorageWorks [MDS600](http://www.bargainhardware.co.uk/content/HP%20Storage%20Works%20MSD600.pdf) and [D6000-series](http://www8.hp.com/h20195/v2/GetDocument.aspx?docname=c04111505&search=mds600) high-density enclosures</s>
+- Dell PowerVault [MD1400/MD1420](https://i.dell.com/sites/csdocuments/Shared-Content_data-Sheets_Documents/en/DellStorage_MD1400_MD1420_082114.pdf).
+- Lenovo Storage [D1212](https://lenovopress.com/lp0512.pdf)/[D1224](https://lenovopress.com/lp0512.pdf) Drive Enclosures 2U
+- IBM Storwize V5000/V7000 G2 Expansion 2U
 
 These external SAS enclosures all feature:
 
@@ -137,8 +137,8 @@ Cluster configuration
 **Assumptions and requirements:**
 
 - Root access.
-- Two server systems with RHEL or CentOS 7 installed on local disks.
-- The ZFS filesystem configured via the [ZFS on Linux repository](https://github.com/zfsonlinux/zfs/wiki/RHEL-and-CentOS).
+- Two server systems with RHEL / Alma Linux / Rocky Linux 8.5 installed on local disks.
+- The ZFS filesystem configured via the [ZFS on Linux repository](https://openzfs.github.io/openzfs-docs/Getting%20Started/RHEL-based%20distro/index.html).
 - Familiarity with basic ZFS operations: zpool/zfs filesystem creation and modification.
 - Understanding of network bonding under RHEL Linux.
 
@@ -146,7 +146,7 @@ These steps describe the construction of a two host, single JBOD cluster that ma
 ___
 
 **Corosync/Pacemaker setup:**  
-_Additional information about the [RHEL High Availability Add-On](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/High_Availability_Add-On_Reference/ch-overview-HAAR.html)._
+_Additional information about the [RHEL High Availability Add-On](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_high_availability_clusters/assembly_overview-of-high-availability-configuring-and-managing-high-availability-clusters)._
 
 For simplification, disable firewalld for the build process. This can definitely be modified later.
 
@@ -155,16 +155,29 @@ For simplification, disable firewalld for the build process. This can definitely
 
 Install the ZFS filesystem by downloading the ZFS and kernel-devel packages.
   
-    yum localinstall http://download.zfsonlinux.org/epel/zfs-release.el7_6.noarch.rpm
+    dnf install https://zfsonlinux.org/epel/zfs-release.el8_5.noarch.rpm
+    rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-zfsonlinux
 
 Consider making the yum repo modification to use the kABI-tracking module versus DKMS:
-https://github.com/zfsonlinux/zfs/wiki/RHEL-and-CentOS#kabi-tracking-kmod
+https://openzfs.github.io/openzfs-docs/Getting%20Started/RHEL-based%20distro/index.html#kabi-tracking-kmod
 
-    yum install kernel-devel zfs
+    dnf install -y epel-release
+    dnf install -y kernel-devel
+    dnf install -y zfs
+
+**Enable the HA repo**
+
+RHEL 8.5
+
+    subscription-manager repos --enable=rhel-8-for-x86_64-highavailability-rpms
+
+Alma Linux 8.5 / Rocky Linux 8.5
+
+    dnf config-manager --set-enabled ha
 
 Install the RHEL cluster suite and multipath software.
 
-    yum install pcs fence-agents-all device-mapper-multipath
+    dnf install pcs fence-agents-all device-mapper-multipath
 
 Start the Pacemaker and Corosync services.
 
