@@ -420,8 +420,8 @@ Enable and start the Pacemaker and Corosync system services.
 Authorize the cluster nodes. 
 Here, I use the name "zfs-cluster", but choose something appropriate.
 
-    pcs cluster auth zfs-node1 zfs-node2
-    pcs cluster setup --start --name zfs-cluster zfs-node1,zfs-node1-ext zfs-node2,zfs-node2-ext
+    pcs host auth zfs-node1 zfs-node2
+    pcs cluster setup zfs-cluster zfs-node1 addr=zfs-node1 addr=zfs-node1-ext zfs-node2 addr=zfs-node2 addr=zfs-node2-ext --start
 
 Set the quorum policy to "ignore" since this is a two-node cluster:
 
